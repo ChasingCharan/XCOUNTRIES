@@ -4,6 +4,7 @@ import './App.css'
 
 function App() {
   const [countries, setCountries] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() =>{
     fetch("https://xcountries-backend.labs.crio.do/all")
@@ -12,10 +13,24 @@ function App() {
       .catch((error) => {console.error("Error fetching data:", error)});
   }, [])
 
+  const filteredCountries = countries.filter((country) =>
+    country.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="App">
-      <Countries countries={countries} />
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Search for countries..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+      <div className="dashbord-card">
+        <Countries countries={filteredCountries} />
+      </div>
     </div>
+    
   )
 }
 
