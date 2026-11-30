@@ -32,7 +32,7 @@ function App() {
     <div className="App">
       <input
         type="text"
-        class="search-bar"
+        className="search-bar"
         placeholder="Search for countries..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
